@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوح التقطيع الصحي | ستانلس ستيل</title>
+    <meta name="description" content="لوح تقطيع من الستانلس ستيل - مضاد للبكتيريا، سهل التنظيف، الأكثر متانة. اطلب الآن!">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+                colors: {
+                    steel: { 50:'#f8f9fa',100:'#e9ecef',200:'#dee2e6',300:'#ced4da',400:'#adb5bd',500:'#6c757d',600:'#495057',700:'#343a40',800:'#1a1d21',900:'#0d0f11' },
+                    accent: { 400:'#4ade80',500:'#22c55e',600:'#16a34a' }
+                }
+            }
+        }
+    }
+    </script>
+    <style>
+        * { font-family: 'Cairo', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .hero-bg { background: linear-gradient(135deg, #0d0f11 0%, #1a1d21 50%, #0d0f11 100%); }
+        .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); }
+        .shimmer { position: relative; overflow: hidden; }
+        .shimmer::after { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.06),transparent); animation: shimmer 3s infinite; }
+        @keyframes shimmer { 100%{ left:150%; } }
+        @keyframes float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-8px); } }
+        .float-anim { animation: float 3s ease-in-out infinite; }
+        @keyframes pulse-glow { 0%,100%{ box-shadow:0 0 15px rgba(34,197,94,0.3); } 50%{ box-shadow:0 0 30px rgba(34,197,94,0.6); } }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .slider-track { display:flex; gap:1.5rem; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding: 1rem 0; }
+        .slider-track::-webkit-scrollbar { display:none; }
+        .slider-card { scroll-snap-align:center; min-width:280px; flex-shrink:0; }
+        @media(min-width:768px){ .slider-card{ min-width:320px; } }
+        .fade-up { opacity:0; transform:translateY(30px); transition: all 0.7s ease; }
+        .fade-up.visible { opacity:1; transform:translateY(0); }
+        input:focus, select:focus { outline:none; }
+    </style>
+</head>
+<body class="bg-steel-900 text-white">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-bg relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-accent-500 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 left-1/4 w-72 h-72 bg-steel-400 rounded-full blur-[100px]"></div>
+        </div>
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+            <div class="text-center md:text-right order-2 md:order-1">
+                <div class="inline-block glass rounded-full px-4 py-1.5 text-accent-400 text-sm font-semibold mb-6">
+                    ✦ جودة لا مثيل لها
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight mb-5">
+                    لوح التقطيع <span class="text-transparent bg-clip-text bg-gradient-to-l from-accent-400 to-accent-500">الصحي</span> والأكثر متانة
+                </h1>
+                <p class="text-steel-300 text-base sm:text-lg mb-8 leading-relaxed max-w-lg mx-auto md:mx-0 md:mr-0">
+                    مصنوع من أجود أنواع الستانلس ستيل المقاوم للصدأ. الخيار الأمثل لمطبخ صحي ونظيف يدوم لسنوات طويلة.
+                </p>
+                <a href="#order" class="inline-block bg-gradient-to-l from-accent-500 to-accent-600 text-white font-bold px-10 py-4 rounded-xl text-lg shadow-lg shadow-accent-500/25 hover:shadow-accent-500/40 hover:scale-105 transition-all duration-300">
+                    اطلب الآن
+                </a>
+            </div>
+            <div class="order-1 md:order-2 flex justify-center">
+                <div class="relative float-anim">
+                    <div class="absolute inset-0 bg-accent-500/10 rounded-2xl blur-2xl scale-110"></div>
+                    <img src="images/hero_product.png" alt="لوح تقطيع ستانلس ستيل" class="relative w-full max-w-md rounded-2xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-steel-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </div>
+    </section>
+
+    <!-- BENEFITS SLIDER -->
+    <section id="benefits" class="py-20 px-4 sm:px-6 bg-steel-800/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 fade-up">
+                <h2 class="text-2xl sm:text-3xl font-black mb-3">لماذا <span class="text-accent-400">لوح الستانلس ستيل؟</span></h2>
+                <p class="text-steel-400 text-base">مزايا لا تجدها في أي لوح تقطيع آخر</p>
+            </div>
+            <div class="relative">
+                <div id="slider" class="slider-track px-4">
+                    <div class="slider-card glass rounded-2xl overflow-hidden group hover:border-accent-500/30 transition-all duration-500">
+                        <div class="overflow-hidden h-48"><img src="images/benefit_antibacterial.png" alt="مضاد للبكتيريا" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="p-5">
+                            <div class="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center mb-3"><span class="text-accent-400 text-xl">🛡️</span></div>
+                            <h3 class="font-bold text-lg mb-2">مضاد للبكتيريا</h3>
+                            <p class="text-steel-400 text-sm leading-relaxed">سطح الستانلس ستيل لا يسمح بتكاثر البكتيريا مما يضمن نظافة طعامك</p>
+                        </div>
+                    </div>
+                    <div class="slider-card glass rounded-2xl overflow-hidden group hover:border-accent-500/30 transition-all duration-500">
+                        <div class="overflow-hidden h-48"><img src="images/benefit_easy_clean.png" alt="سهل التنظيف" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="p-5">
+                            <div class="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center mb-3"><span class="text-accent-400 text-xl">💧</span></div>
+                            <h3 class="font-bold text-lg mb-2">سهل التنظيف</h3>
+                            <p class="text-steel-400 text-sm leading-relaxed">يُنظف بسهولة تامة بالماء والصابون دون أي بقايا أو تصبغات</p>
+                        </div>
+                    </div>
+                    <div class="slider-card glass rounded-2xl overflow-hidden group hover:border-accent-500/30 transition-all duration-500">
+                        <div class="overflow-hidden h-48"><img src="images/benefit_no_odor.png" alt="لا يمتص الروائح" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="p-5">
+                            <div class="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center mb-3"><span class="text-accent-400 text-xl">🍃</span></div>
+                            <h3 class="font-bold text-lg mb-2">لا يمتص الروائح</h3>
+                            <p class="text-steel-400 text-sm leading-relaxed">قطّع الثوم والبصل بحرية - السطح لا يحتفظ بأي رائحة</p>
+                        </div>
+                    </div>
+                    <div class="slider-card glass rounded-2xl overflow-hidden group hover:border-accent-500/30 transition-all duration-500">
+                        <div class="overflow-hidden h-48"><img src="images/benefit_durable.png" alt="متانة عالية" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="p-5">
+                            <div class="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center mb-3"><span class="text-accent-400 text-xl">💪</span></div>
+                            <h3 class="font-bold text-lg mb-2">متانة استثنائية</h3>
+                            <p class="text-steel-400 text-sm leading-relaxed">يتحمل الاستخدام اليومي المكثف ويدوم لسنوات دون تلف</p>
+                        </div>
+                    </div>
+                    <div class="slider-card glass rounded-2xl overflow-hidden group hover:border-accent-500/30 transition-all duration-500">
+                        <div class="overflow-hidden h-48"><img src="images/benefit_healthy.png" alt="صحي وآمن" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"></div>
+                        <div class="p-5">
+                            <div class="w-10 h-10 rounded-lg bg-accent-500/10 flex items-center justify-center mb-3"><span class="text-accent-400 text-xl">❤️</span></div>
+                            <h3 class="font-bold text-lg mb-2">صحي وآمن</h3>
+                            <p class="text-steel-400 text-sm leading-relaxed">خالٍ من المواد الكيميائية الضارة وآمن تماماً على صحة عائلتك</p>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="document.getElementById('slider').scrollBy({left:300,behavior:'smooth'})" class="hidden md:flex absolute -left-4 top-1/2 -translate-y-1/2 w-10 h-10 glass rounded-full items-center justify-center hover:bg-accent-500/20 transition z-10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button onclick="document.getElementById('slider').scrollBy({left:-300,behavior:'smooth'})" class="hidden md:flex absolute -right-4 top-1/2 -translate-y-1/2 w-10 h-10 glass rounded-full items-center justify-center hover:bg-accent-500/20 transition z-10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT SHOWCASE -->
+    <section class="py-20 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="fade-up">
+                <img src="images/product_angle.png" alt="لوح التقطيع" class="rounded-2xl shadow-2xl shadow-accent-500/5 hover:shadow-accent-500/15 transition-shadow duration-500 w-full max-w-md mx-auto">
+            </div>
+            <div class="fade-up space-y-6">
+                <h2 class="text-2xl sm:text-3xl font-black">تصميم <span class="text-accent-400">عصري وأنيق</span></h2>
+                <p class="text-steel-300 leading-relaxed">لوح تقطيع مصمم بعناية فائقة ليكون القطعة المثالية في مطبخك. سطح أملس مصقول بدقة عالية مع حواف مريحة وقاعدة مانعة للانزلاق.</p>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-accent-400"></span><span class="text-steel-200">مقاوم للصدأ والتآكل</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-accent-400"></span><span class="text-steel-200">قاعدة مانعة للانزلاق</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-accent-400"></span><span class="text-steel-200">مناسب لجميع أنواع الطعام</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-accent-400"></span><span class="text-steel-200">ضمان جودة طويل الأمد</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BADGES -->
+    <section class="py-16 px-4 sm:px-6 bg-steel-800/30">
+        <div class="max-w-4xl mx-auto text-center fade-up">
+            <h2 class="text-xl sm:text-2xl font-bold mb-10">✨ اختيار مثالي لكل مطبخ ✨</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="glass rounded-xl p-5 hover:border-accent-500/30 transition-all duration-300 shimmer">
+                    <div class="text-3xl mb-2">🏆</div>
+                    <p class="text-sm font-semibold text-steel-200">جودة ممتازة</p>
+                </div>
+                <div class="glass rounded-xl p-5 hover:border-accent-500/30 transition-all duration-300 shimmer">
+                    <div class="text-3xl mb-2">🚚</div>
+                    <p class="text-sm font-semibold text-steel-200">توصيل سريع</p>
+                </div>
+                <div class="glass rounded-xl p-5 hover:border-accent-500/30 transition-all duration-300 shimmer">
+                    <div class="text-3xl mb-2">💯</div>
+                    <p class="text-sm font-semibold text-steel-200">ضمان الرضا</p>
+                </div>
+                <div class="glass rounded-xl p-5 hover:border-accent-500/30 transition-all duration-300 shimmer">
+                    <div class="text-3xl mb-2">⭐</div>
+                    <p class="text-sm font-semibold text-steel-200">تقييم عالي</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDER FORM -->
+    <section id="order" class="py-20 px-4 sm:px-6">
+        <div class="max-w-xl mx-auto">
+            <div class="text-center mb-10 fade-up">
+                <h2 class="text-2xl sm:text-3xl font-black mb-3">اطلب <span class="text-accent-400">الآن</span></h2>
+                <p class="text-steel-400">املأ البيانات وسنتواصل معك عبر واتساب</p>
+            </div>
+            <form id="orderForm" class="glass rounded-2xl p-6 sm:p-8 space-y-5 fade-up">
+                <div>
+                    <label for="name" class="block text-sm font-semibold text-steel-200 mb-2">الاسم</label>
+                    <input type="text" id="name" required placeholder="أدخل اسمك الكامل" class="w-full bg-steel-800/80 border border-steel-600/30 rounded-xl px-4 py-3 text-white placeholder-steel-500 focus:border-accent-500/50 focus:ring-1 focus:ring-accent-500/30 transition">
+                </div>
+                <div>
+                    <label for="phone" class="block text-sm font-semibold text-steel-200 mb-2">رقم الهاتف</label>
+                    <input type="tel" id="phone" required placeholder="05XXXXXXXX" class="w-full bg-steel-800/80 border border-steel-600/30 rounded-xl px-4 py-3 text-white placeholder-steel-500 focus:border-accent-500/50 focus:ring-1 focus:ring-accent-500/30 transition">
+                </div>
+                <div>
+                    <label for="address" class="block text-sm font-semibold text-steel-200 mb-2">العنوان</label>
+                    <input type="text" id="address" required placeholder="المدينة - الحي - الشارع" class="w-full bg-steel-800/80 border border-steel-600/30 rounded-xl px-4 py-3 text-white placeholder-steel-500 focus:border-accent-500/50 focus:ring-1 focus:ring-accent-500/30 transition">
+                </div>
+                <div>
+                    <label for="qty" class="block text-sm font-semibold text-steel-200 mb-2">الكمية</label>
+                    <select id="qty" class="w-full bg-steel-800/80 border border-steel-600/30 rounded-xl px-4 py-3 text-white focus:border-accent-500/50 focus:ring-1 focus:ring-accent-500/30 transition">
+                        <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-l from-accent-500 to-accent-600 text-white font-bold py-4 rounded-xl text-lg shadow-lg shadow-accent-500/25 hover:shadow-accent-500/40 hover:scale-[1.02] transition-all duration-300 pulse-glow">
+                    🛒 تأكيد الطلب عبر واتساب
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 px-4 border-t border-steel-700/50 text-center text-steel-500 text-sm">
+        <p>© 2026 لوح التقطيع الصحي — جميع الحقوق محفوظة</p>
+    </footer>
+
+    <!-- STICKY WHATSAPP BUTTON -->
+    <a href="https://wa.me/966500000000" target="_blank" id="whatsapp-btn" class="fixed left-5 bottom-5 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 hover:scale-110 hover:shadow-green-500/50 transition-all duration-300">
+        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script>
+    // WhatsApp form submission
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const qty = document.getElementById('qty').value;
+        const msg = encodeURIComponent(
+            `طلب جديد:\nالاسم: ${name}\nالهاتف: ${phone}\nالعنوان: ${address}\nالكمية: ${qty}`
+        );
+        window.open(`https://wa.me/966500000000?text=${msg}`, '_blank');
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
